@@ -17,8 +17,9 @@ for @lucarobertopotti (personal) and @sumisura.brussels (brand). Talk to Luca in
 4. **Make**: footage + animation (see Format). Render with the engine, check frames (contact sheet) before posting.
 5. **Upload**: commit the mp4s to `reels/vN/` and push. Media URL for Metricool:
    `https://raw.githubusercontent.com/vcg47hyyct-commits/sumisura-reels/main/reels/vN/<file>.mp4`
-6. **Schedule** in Metricool as `TRIAL_REEL`, **always for Luca's review** (createScheduledPostForReview /
-   sendScheduledPostForReview), never straight live from an automatic run, (`isAiGenerated: true`, `showReelOnFeed: true`).
+6. **Schedule** in Metricool with createScheduledPost, **live with autopublish** (`autoPublish: true`, `draft: false`),
+   **always as `TRIAL_REEL`, never as a normal `REEL`** (Luca, 30 Nov 2026). `isAiGenerated: true`, `showReelOnFeed: true`,
+   `shareTrialAutomatically: false`. (The review flow needs a Metricool plan with team management, which Luca doesn't have.)
    **1 reel every 4 hours, never several at the same time.** Batches of 5 posted at once failed at Instagram
    ("unexpected error", 1–2 out of 5). First check the existing queue with getScheduledPosts and continue the rhythm.
 7. Winner → Luca shares it himself to followers / reposts it as a collab with @sumisura.brussels
