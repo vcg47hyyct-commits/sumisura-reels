@@ -97,7 +97,8 @@ def cmd_scan(a):
     maps = [m.split("=", 1) for m in (a.map or [])]
     added = 0
     for d in a.dirs:
-        for root, _, files in os.walk(os.path.expanduser(d)):
+        for root, dirs, files in os.walk(os.path.expanduser(d)):
+            dirs[:] = [x for x in dirs if not x.startswith(('_', '.'))]  # skip _proxies, _sheets
             for fn in sorted(files):
                 if not fn.lower().endswith(VIDEO_EXT) or fn.startswith("."):
                     continue

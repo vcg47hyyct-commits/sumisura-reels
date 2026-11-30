@@ -97,4 +97,4 @@ SPECS=specs6 python3 engine/engine4.py all  # another spec file in engine/
 - Captions per batch: `reels/vN/captions_*.json`.
 
 ## Archive
-- `reels/` 00–60: older batches (v5 = V3 model 41–60). `reels/v6/` = 61–65 (engine4).
+- `reels/` 00–60: older batches (v5 = V3 model 41–60). `reels/v6/` = 61–65 (engine4). `reels/v7/` = 66+ (one reel per automatic run, specs6).

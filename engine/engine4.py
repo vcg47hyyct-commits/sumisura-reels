@@ -199,7 +199,11 @@ def draw_scene(sc, t, dur, acc, fi, cold):
     if typ == "clip":
         im = sc["_clip"].frame().convert("RGBA"); im.alpha_composite(shade()); d = ImageDraw.Draw(im)
         if sc.get("label"): label(d, t, sc["label"], acc)
-        for i, s_ in enumerate(sc.get("head", [])):
+        heads = sc.get("head", [])
+        if heads and sc.get("box", True):  # ink box (~82%) so text stays readable over busy footage
+            ba = ease(t / .18)
+            d.rounded_rectangle((90, 300, 990, 330 + len(heads) * 120 + 10), radius=28, fill=A(INK, .82 * ba))
+        for i, s_ in enumerate(heads):
             bold = i == 0 or s_.startswith("*"); s_ = s_.lstrip("*")
             f = fit(F(800 if i == 0 else 400, 96 if i == 0 else 72), s_)
             a = ease(t / .18) if i == 0 else fade(t, .35, .2)
