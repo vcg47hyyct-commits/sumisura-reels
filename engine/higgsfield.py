@@ -8,7 +8,11 @@ Get them at cloud.higgsfield.ai (separate API product, prepaid USD balance).
 Shots are defined in the spec file per reel:
     dict(id="66_...", shots=[dict(name="ice_macro", prompt="...", seconds=5, image="path/or/url.jpg"), ...], ...)
 
-Usage
+Default route (no paid API, uses Luca's Plus plan credits):
+    python3 engine/higgsfield.py 66_cold_runners --brief out/higgsfield_brief.md
+        -> approval list with the prompts; Luca generates the approved ones himself.
+
+API route (only if Luca ever buys the separate API balance):
     python3 engine/higgsfield.py 66_cold_runners            # dry run: shows what would be generated
     python3 engine/higgsfield.py 66_cold_runners --go       # really generate (spends API balance)
     SPECS=specs6 python3 engine/higgsfield.py all --go
@@ -89,8 +93,37 @@ def run(reel, go):
     if not go:
         print("\nDry run. Nothing generated. Add --go to spend API balance.")
 
+def brief(reels, path):
+    """Write the shot prompts as an approval list (Markdown). Luca generates the approved ones with his
+    Plus plan credits (higgsfield.ai web app, or the Higgsfield CLI on his Mac) and drops the clips in the
+    iPhone inbox; footage.py then indexes them with topic + tag 'ai'. No paid API needed."""
+    lines = ["# Higgsfield shots ter goedkeuring", "",
+             "Max 3 per onderwerp. Kopieer de prompt naar higgsfield.ai (9:16, 5 s), of keur af/pas aan.",
+             "Klaar? Zet de clip in iCloud > 'Beelden Iphone claude' met de naam `<reel>_<shot>.mp4`.", ""]
+    n = 0
+    for r in reels:
+        shots = r.get("shots", [])
+        if not shots:
+            continue
+        if len(shots) > MAX_SHOTS_PER_TOPIC:
+            sys.exit(f"{r['id']}: {len(shots)} shots, max is {MAX_SHOTS_PER_TOPIC} per topic. Cut some.")
+        lines.append(f"## {r['id']}")
+        for s in shots:
+            n += 1
+            lines += [f"- [ ] **{r['id']}_{s['name']}** ({s.get('seconds', 5)} s)", "",
+                      f"  ```", f"  {s['prompt'].strip()} {STYLE}", f"  ```", ""]
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    open(path, "w").write("\n".join(lines))
+    print(f"{n} shots -> {path}")
+
 if __name__ == "__main__":
     load_env()
+    if "--brief" in sys.argv:
+        REELS = importlib.import_module(os.environ.get("SPECS", "specs5")).REELS
+        ids = sys.argv[1].split(",")
+        out = sys.argv[sys.argv.index("--brief") + 1] if len(sys.argv) > sys.argv.index("--brief") + 1 else "out/higgsfield_brief.md"
+        brief([r for r in REELS if ids == ["all"] or r["id"] in ids], out)
+        sys.exit(0)
     if "--go" in sys.argv and not (os.environ.get("HF_KEY") or (os.environ.get("HF_API_KEY") and os.environ.get("HF_API_SECRET"))):
         sys.exit("Missing HF_API_KEY / HF_API_SECRET in .env")
     REELS = importlib.import_module(os.environ.get("SPECS", "specs5")).REELS
