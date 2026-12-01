@@ -1,6 +1,7 @@
 """Reel 66: sauna cycling, same watts / higher heart rate (trend brief 2026-11-30, angle 3)."""
 HEAT = (196, 104, 64)
 SRC = "González-Alonso et al., J Appl Physiol 1999"
+SRC67 = "Boynton et al., J Strength Cond Res 2025"
 CLIP = "footage/sauna-cycling_812f264beb.mp4"  # own footage: Heatlab POV, live watts + heart rate
 
 REELS = [
@@ -22,5 +23,26 @@ REELS = [
             "Cyclists rode at the same moderate effort in 40°C heat: as core temperature rose, stroke volume fell and heart rate climbed to ~197 bpm (González-Alonso et al., 1999).\n"
             "More load on the heart, not more watts. That's why we dose the heat.\n"
             "Watts or heart rate: what do you train by?\n"
+            "#sumisura #saunacycling #heattraining #cycling #brussels"),
+
+ # Reel 67: hot HIIT, half the time at max, same gains (trend brief 2026-12-01).
+ dict(id="67_hot_hiit_same_gains", acc=HEAT, scenes=[
+   dict(type="clip", file=CLIP, start=4.0, head=["Half the time at max.", "*Same gains."], gold=["Same gains."],
+        vo="Half the time at max. Same gains."),
+   dict(type="text", head=["Cyclists. 4 weeks.", "*Intervals at 35°C."], gold=["Intervals at 35°C."], label="The study", icon=("pulse", 540, 900, 120),
+        src=SRC67, vo="Twenty trained cyclists did four weeks of intervals. Half at thirteen degrees. Half at thirty-five."),
+   dict(type="compare", top="Time above 90% VO2max", bars=[("13°C", 875), ("35°C", 420)], vals=["875 s", "420 s"],
+        src=SRC67, label="In the session",
+        vo="In the heat, they spent less than half as long near their max."),
+   dict(type="compare", top="20 km time-trial power", bars=[("Trained at 13°C", 3.3), ("Trained at 35°C", 7.3)], vals=["+3.3%", "+7.3%"],
+        src=SRC67, label="4 weeks later",
+        vo="Four weeks later, both groups got faster. The heat group: plus seven percent."),
+   dict(type="clip", file=CLIP, start=11.0, head=["Less intensity.", "*The heat does the rest."], gold=["The heat does the rest."],
+        vo="Less intensity. The heat does the rest."),
+   dict(type="end", q="Would you do your intervals hot?", vo="Would you do your intervals hot?", caps=False),
+ ], caption="Half the time at max. Same gains.\n"
+            "20 trained cyclists did 4 weeks of 5×4-min intervals at 13°C or 35°C. The heat group spent less than half as long above 90% VO2max, yet 20 km time-trial power rose just as much (+7.3% vs +3.3%, no significant difference) (Boynton et al., 2025).\n"
+            "Less intensity. The heat carries part of the load.\n"
+            "Would you do your intervals hot?\n"
             "#sumisura #saunacycling #heattraining #cycling #brussels"),
 ]
