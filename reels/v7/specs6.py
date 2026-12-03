@@ -1,6 +1,7 @@
 """Reel 66: sauna cycling, same watts / higher heart rate (trend brief 2026-11-30, angle 3)."""
 HEAT = (196, 104, 64)
 SRC = "González-Alonso et al., J Appl Physiol 1999"
+SRC67 = "Boynton et al., J Strength Cond Res 2025"
 CLIP = "footage/sauna-cycling_812f264beb.mp4"  # own footage: Heatlab POV, live watts + heart rate
 
 REELS = [
@@ -23,4 +24,49 @@ REELS = [
             "More load on the heart, not more watts. That's why we dose the heat.\n"
             "Watts or heart rate: what do you train by?\n"
             "#sumisura #saunacycling #heattraining #cycling #brussels"),
+
+ # Reel 67: hot HIIT, half the time at max, same gains (trend brief 2026-12-01).
+ dict(id="67_hot_hiit_same_gains", acc=HEAT, scenes=[
+   dict(type="clip", file=CLIP, start=4.0, head=["Half the time at max.", "*Same gains."], gold=["Same gains."],
+        vo="Half the time at max. Same gains."),
+   dict(type="text", head=["Cyclists. 4 weeks.", "*Intervals at 35°C."], gold=["Intervals at 35°C."], label="The study", icon=("pulse", 540, 900, 120),
+        src=SRC67, vo="Twenty trained cyclists did four weeks of intervals. Half at thirteen degrees. Half at thirty-five."),
+   dict(type="compare", top="Time above 90% VO2max", bars=[("13°C", 875), ("35°C", 420)], vals=["875 s", "420 s"],
+        src=SRC67, label="In the session",
+        vo="In the heat, they spent less than half as long near their max."),
+   dict(type="compare", top="20 km time-trial power", bars=[("Trained at 13°C", 3.3), ("Trained at 35°C", 7.3)], vals=["+3.3%", "+7.3%"],
+        src=SRC67, label="4 weeks later",
+        vo="Four weeks later, both groups got faster. The heat group: plus seven percent."),
+   dict(type="clip", file=CLIP, start=11.0, head=["Less intensity.", "*The heat does the rest."], gold=["The heat does the rest."],
+        vo="Less intensity. The heat does the rest."),
+   dict(type="end", q="Would you do your intervals hot?", vo="Would you do your intervals hot?", caps=False),
+ ], caption="Half the time at max. Same gains.\n"
+            "20 trained cyclists did 4 weeks of 5×4-min intervals at 13°C or 35°C. The heat group spent less than half as long above 90% VO2max, yet 20 km time-trial power rose just as much (+7.3% vs +3.3%, no significant difference) (Boynton et al., 2025).\n"
+            "Less intensity. The heat carries part of the load.\n"
+            "Would you do your intervals hot?\n"
+            "#sumisura #saunacycling #heattraining #cycling #brussels"),
 ]
+
+# Reel 68: female runners adapt to heat just like men (trend brief 2026-12-03). Running study -> no own cycling footage, animation only.
+SRC68 = "Keefe et al., J Appl Physiol 2026"
+REELS.append(
+ dict(id="68_heat_women_same_gains", acc=HEAT, scenes=[
+   dict(type="hook", head=["Female runner?", "Heat works for you too."], icon=("pulse", 540, 900, 150),
+        vo="Female runner? Heat works for you too."),
+   dict(type="text", head=["Heat research?", "*Mostly done on men."], gold=["Mostly done on men."], label="The problem",
+        vo="Most heat research? Done on men."),
+   dict(type="dots", n=7, top="7 runs. 1 hour. 40°C.", sub="10 women, 8 men. Highly trained.", label="New study",
+        src=SRC68,
+        vo="New study: ten women, eight men. Seven easy one-hour runs at forty degrees."),
+   dict(type="text", head=["Heart rate down.", "Core temp down.", "*Women = men."], gold=["Women = men."], label="The result",
+        icon=("pulse", 540, 1060, 100), src=SRC68,
+        vo="Heart rate down. Core temp down. Women adapted just like men."),
+   dict(type="text", head=["Same runs at 22°C?", "*Smaller effect."], gold=["Smaller effect."], label="The heat matters",
+        src=SRC68,
+        vo="Same runs at twenty-two degrees? Smaller effect."),
+   dict(type="end", q="Would you run at 40°C?", vo="Would you run at forty degrees?", caps=False),
+ ], caption="Female runner? Heat training works for you too.\n"
+            "18 highly trained runners (10 women, 8 men) did 7 one-hour easy runs at 40°C and, in a crossover, at 22°C. Heart rate and core temperature dropped more after the heat block, and women adapted just as well as men (Keefe et al., 2026).\n"
+            "Most heat research was done on men. This one wasn't.\n"
+            "Would you run at 40°C?\n"
+            "#sumisura #heattraining #running #womeninsport #brussels"))

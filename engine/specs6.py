@@ -46,3 +46,27 @@ REELS = [
             "Would you do your intervals hot?\n"
             "#sumisura #saunacycling #heattraining #cycling #brussels"),
 ]
+
+# Reel 68: female runners adapt to heat just like men (trend brief 2026-12-03). Running study -> no own cycling footage, animation only.
+SRC68 = "Keefe et al., J Appl Physiol 2026"
+REELS.append(
+ dict(id="68_heat_women_same_gains", acc=HEAT, scenes=[
+   dict(type="hook", head=["Female runner?", "Heat works for you too."], icon=("pulse", 540, 900, 150),
+        vo="Female runner? Heat works for you too."),
+   dict(type="text", head=["Heat research?", "*Mostly done on men."], gold=["Mostly done on men."], label="The problem",
+        vo="Most heat research? Done on men."),
+   dict(type="dots", n=7, top="7 runs. 1 hour. 40°C.", sub="10 women, 8 men. Highly trained.", label="New study",
+        src=SRC68,
+        vo="New study: ten women, eight men. Seven easy one-hour runs at forty degrees."),
+   dict(type="text", head=["Heart rate down.", "Core temp down.", "*Women = men."], gold=["Women = men."], label="The result",
+        icon=("pulse", 540, 1060, 100), src=SRC68,
+        vo="Heart rate down. Core temp down. Women adapted just like men."),
+   dict(type="text", head=["Same runs at 22°C?", "*Smaller effect."], gold=["Smaller effect."], label="The heat matters",
+        src=SRC68,
+        vo="Same runs at twenty-two degrees? Smaller effect."),
+   dict(type="end", q="Would you run at 40°C?", vo="Would you run at forty degrees?", caps=False),
+ ], caption="Female runner? Heat training works for you too.\n"
+            "18 highly trained runners (10 women, 8 men) did 7 one-hour easy runs at 40°C and, in a crossover, at 22°C. Heart rate and core temperature dropped more after the heat block, and women adapted just as well as men (Keefe et al., 2026).\n"
+            "Most heat research was done on men. This one wasn't.\n"
+            "Would you run at 40°C?\n"
+            "#sumisura #heattraining #running #womeninsport #brussels"))
