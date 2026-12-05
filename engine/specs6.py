@@ -70,3 +70,27 @@ REELS.append(
             "Most heat research was done on men. This one wasn't.\n"
             "Would you run at 40°C?\n"
             "#sumisura #heattraining #running #womeninsport #brussels"))
+
+# Reel 69: sweat is not fat loss (trend brief 2026-12-05, open angle from 2026-11-30/12-01). Cycling study -> own Heatlab footage fits.
+SRC69 = "Willmott et al., Temperature 2018"
+SRC69B = "ACSM, Sawka et al. 2007"
+REELS.append(
+ dict(id="69_sweat_is_not_fat_loss", acc=HEAT, scenes=[
+   dict(type="clip", file=CLIP, start=1.0, head=["Lost a kilo on the bike?", "*It's water."], gold=["It's water."],
+        vo="Lost a kilo on the bike? It's water."),
+   dict(type="compare", top="Sweat per hour, 30 min cycling", bars=[("22°C", 0.56), ("45°C", 1.14)], vals=["0.56 L", "1.14 L"],
+        src=SRC69, label="The data",
+        vo="Same ride. At forty-five degrees, cyclists sweated twice as much."),
+   dict(type="text", head=["1 litre of sweat.", "*1 kilo on the scale."], gold=["1 kilo on the scale."], label="The scale",
+        src=SRC69B,
+        vo="One litre of sweat is one kilo on the scale."),
+   dict(type="text", head=["Drink it back.", "*The kilo is back."], gold=["The kilo is back."], label="The truth",
+        vo="Drink it back, and the kilo is back."),
+   dict(type="clip", file=CLIP, start=9.0, head=["Heat is for adaptation.", "*Not fat loss."], gold=["Not fat loss."],
+        vo="Heat is for adaptation. Not for fat loss."),
+   dict(type="end", q="Do you weigh yourself after a sauna?", vo="Do you weigh yourself after a sauna?", caps=False),
+ ], caption="Lost a kilo on the bike? It's water.\n"
+            "Same 30-minute ride: cyclists sweated 0.56 L per hour at 22°C and 1.14 L per hour at 45°C (Willmott et al., 2018). The weight you lose is sweat, and it comes back when you drink.\n"
+            "Heat is for adaptation, not fat loss.\n"
+            "Do you weigh yourself after a sauna?\n"
+            "#sumisura #saunacycling #heattraining #cycling #brussels"))
