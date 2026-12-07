@@ -94,3 +94,29 @@ REELS.append(
             "Heat is for adaptation, not fat loss.\n"
             "Do you weigh yourself after a sauna?\n"
             "#sumisura #saunacycling #heattraining #cycling #brussels"))
+
+# Reel 70: runners, sauna after the run, VO2max +5% (week analysis 2026-12-07 #1, trend brief 2026-12-07-runners-sauna-vo2max).
+# Passive post-run sauna study -> own footage is sauna cycling only, so animation only (no mismatched footage).
+SRC70 = "Kirby et al., Sports Med Open 2021"
+REELS.append(
+ dict(id="70_runners_sauna_vo2max", acc=HEAT, scenes=[
+   dict(type="hook", head=["Sauna after your run.", "VO2max +5%."], icon=("pulse", 540, 900, 150),
+        vo="Sauna after your run. VO2max, plus five percent."),
+   dict(type="text", head=["26 runners. 3 weeks.", "*Sauna after training."], gold=["Sauna after training."], label="The study",
+        src=SRC70,
+        vo="Twenty-six trained runners. Three weeks. A sauna after training, about three times a week."),
+   dict(type="stat", top="Same training. Plus sauna.", count=5, fmt="+{:.0f}%", sub="VO2max", sub2="after 3 weeks",
+        icon=("pulse", 540, 1060, 90), src=SRC70, label="The result",
+        vo="Same training. Their VO2max went up five percent."),
+   dict(type="text", head=["16 women. 10 men.", "*Same gain."], gold=["Same gain."], label="Who",
+        src=SRC70,
+        vo="Sixteen women, ten men. The same gain."),
+   dict(type="text", head=["After your run.", "*Not instead of it."], gold=["Not instead of it."], label="The rule",
+        icon=("pulse", 540, 1060, 100),
+        vo="After your run. Not instead of it."),
+   dict(type="end", q="How many times a week do you run?", vo="How many times a week do you run?", caps=False),
+ ], caption="Sauna after your run. VO2max +5%.\n"
+            "26 trained middle-distance runners (16 women) added ~30 min of sauna after training, about 3×/week, for 3 weeks: VO2max rose ~5%, the same in women and men (Kirby et al., 2021).\n"
+            "After your run, not instead of it.\n"
+            "How many times a week do you run?\n"
+            "#sumisura #heattraining #running #sauna #brussels"))

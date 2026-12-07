@@ -22,7 +22,7 @@ Waarom: alle drie dezelfde formule (Scoon et al., 2007): **lopers + 1 groot geta
 ## Volgende 5 onderwerpen
 | # | Hook (scherm) | Doelgroep | Getal + bron | Beeld |
 |---|---|---|---|---|
-| 1 | Sauna after your run. VO2max +5%. | lopers (m/v) | 3 wk sauna na training, ~3×/wk: VO2max +5%, gelijk bij vrouwen en mannen (Kirby et al., 2021) | luca-gezicht + center-sfeer (nieuw) |
+| 1 | Sauna after your run. VO2max +5%. → reel 70 | lopers (m/v) | 3 wk sauna na training, ~3×/wk: VO2max +5%, gelijk bij vrouwen en mannen (Kirby et al., 2021) | luca-gezicht + center-sfeer (nieuw) |
 | 2 | 10 days of heat. 6% stronger in the cold. | fietsers | 10 dagen trainen in 40 °C: tijdrit +6% in 13 °C (Lorenzo et al., 2010) | sauna-cycling |
 | 3 | Lifters: skip the ice bath. | krachtsporters | 12 wk ijsbad na krachttraining: minder kracht- en spierwinst; type II-vezels +17% alleen zonder ijsbad (Roberts et al., 2015) | gym-training + ijsbad |
 | 4 | Sit down. Stand up. No hands. | 50+ | per punt extra op de zit-sta-test 21% betere overleving (associatie; Brito et al., 2014) | testing-kracht / luca-gezicht (nieuw) |

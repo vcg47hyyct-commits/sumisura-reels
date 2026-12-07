@@ -8,7 +8,7 @@ System fit: Oxygen. Series: THE HEAT ADAPTATION. Chosen by the week analysis (20
 - Skeptical background: Ahokas et al., Sports Med Open, Oct 2025 — systematic review, post-exercise heat: evidence low to moderate. doi:10.1186/s40798-025-00910-0
 
 ## Angle
-- Hook (on screen): **"Sauna after your run. VO2max +5%."**
+- Hook (on screen): **"Sauna after your run. VO2max +5%."** → reel 70 (animation; no passive-sauna footage yet)
 - Data: 26 trained middle-distance runners (16 women), 3 weeks of normal training + ~29 min post-exercise sauna, ~3×/week: VO2max +5% and speed at 4 mmol lactate +0.4 km/h, the same in women and men (Kirby et al., 2021, Sports Med Open). doi:10.1186/s40798-021-00342-6
 - Support: Kirby et al. 2021, Eur J Appl Physiol: 20 runners, sauna vs control group, VO2max and lactate speed improved more than training alone. doi:10.1007/s00421-020-04541-z
 - Evidence: moderate (small, young trained runners; first study had a control group).
