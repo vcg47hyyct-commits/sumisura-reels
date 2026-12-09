@@ -70,3 +70,78 @@ REELS.append(
             "Most heat research was done on men. This one wasn't.\n"
             "Would you run at 40°C?\n"
             "#sumisura #heattraining #running #womeninsport #brussels"))
+
+# Reel 69: sweat is not fat loss (trend brief 2026-12-05, open angle from 2026-11-30/12-01). Cycling study -> own Heatlab footage fits.
+SRC69 = "Willmott et al., Temperature 2018"
+SRC69B = "ACSM, Sawka et al. 2007"
+REELS.append(
+ dict(id="69_sweat_is_not_fat_loss", acc=HEAT, scenes=[
+   dict(type="clip", file=CLIP, start=1.0, head=["Lost a kilo on the bike?", "*It's water."], gold=["It's water."],
+        vo="Lost a kilo on the bike? It's water."),
+   dict(type="compare", top="Sweat per hour, 30 min cycling", bars=[("22°C", 0.56), ("45°C", 1.14)], vals=["0.56 L", "1.14 L"],
+        src=SRC69, label="The data",
+        vo="Same ride. At forty-five degrees, cyclists sweated twice as much."),
+   dict(type="text", head=["1 litre of sweat.", "*1 kilo on the scale."], gold=["1 kilo on the scale."], label="The scale",
+        src=SRC69B,
+        vo="One litre of sweat is one kilo on the scale."),
+   dict(type="text", head=["Drink it back.", "*The kilo is back."], gold=["The kilo is back."], label="The truth",
+        vo="Drink it back, and the kilo is back."),
+   dict(type="clip", file=CLIP, start=9.0, head=["Heat is for adaptation.", "*Not fat loss."], gold=["Not fat loss."],
+        vo="Heat is for adaptation. Not for fat loss."),
+   dict(type="end", q="Do you weigh yourself after a sauna?", vo="Do you weigh yourself after a sauna?", caps=False),
+ ], caption="Lost a kilo on the bike? It's water.\n"
+            "Same 30-minute ride: cyclists sweated 0.56 L per hour at 22°C and 1.14 L per hour at 45°C (Willmott et al., 2018). The weight you lose is sweat, and it comes back when you drink.\n"
+            "Heat is for adaptation, not fat loss.\n"
+            "Do you weigh yourself after a sauna?\n"
+            "#sumisura #saunacycling #heattraining #cycling #brussels"))
+
+# Reel 70: runners, sauna after the run, VO2max +5% (week analysis 2026-12-07 #1, trend brief 2026-12-07-runners-sauna-vo2max).
+# Passive post-run sauna study -> own footage is sauna cycling only, so animation only (no mismatched footage).
+SRC70 = "Kirby et al., Sports Med Open 2021"
+REELS.append(
+ dict(id="70_runners_sauna_vo2max", acc=HEAT, scenes=[
+   dict(type="hook", head=["Sauna after your run.", "VO2max +5%."], icon=("pulse", 540, 900, 150),
+        vo="Sauna after your run. VO2max, plus five percent."),
+   dict(type="text", head=["26 runners. 3 weeks.", "*Sauna after training."], gold=["Sauna after training."], label="The study",
+        src=SRC70,
+        vo="Twenty-six trained runners. Three weeks. A sauna after training, about three times a week."),
+   dict(type="stat", top="Same training. Plus sauna.", count=5, fmt="+{:.0f}%", sub="VO2max", sub2="after 3 weeks",
+        icon=("pulse", 540, 1060, 90), src=SRC70, label="The result",
+        vo="Same training. Their VO2max went up five percent."),
+   dict(type="text", head=["16 women. 10 men.", "*Same gain."], gold=["Same gain."], label="Who",
+        src=SRC70,
+        vo="Sixteen women, ten men. The same gain."),
+   dict(type="text", head=["After your run.", "*Not instead of it."], gold=["Not instead of it."], label="The rule",
+        icon=("pulse", 540, 1060, 100),
+        vo="After your run. Not instead of it."),
+   dict(type="end", q="How many times a week do you run?", vo="How many times a week do you run?", caps=False),
+ ], caption="Sauna after your run. VO2max +5%.\n"
+            "26 trained middle-distance runners (16 women) added ~30 min of sauna after training, about 3×/week, for 3 weeks: VO2max rose ~5%, the same in women and men (Kirby et al., 2021).\n"
+            "After your run, not instead of it.\n"
+            "How many times a week do you run?\n"
+            "#sumisura #heattraining #running #sauna #brussels"))
+
+# Reel 71: cyclists, 10 days of heat, +6% time-trial power in the cold (week analysis 2026-12-07 #2, trend brief 2026-12-07-cyclists-10-days-heat).
+# Cycling-in-heat study -> own Heatlab cycling footage fits.
+SRC71 = "Lorenzo et al., J Appl Physiol 2010"
+REELS.append(
+ dict(id="71_cyclists_10_days_heat", acc=HEAT, scenes=[
+   dict(type="clip", file=CLIP, start=2.0, head=["10 days of heat.", "*+6% in the cold."], gold=["+6% in the cold."],
+        vo="Ten days of riding in the heat. Six percent more power in the cold."),
+   dict(type="text", head=["12 cyclists. 10 days.", "*Easy riding at 40°C."], gold=["Easy riding at 40°C."], label="The study",
+        icon=("pulse", 540, 900, 120), src=SRC71,
+        vo="Twelve trained cyclists. Ten days of easy riding at forty degrees."),
+   dict(type="stat", top="Then tested at 13°C.", count=6, fmt="+{:.0f}%", sub="time-trial power", sub2="VO2max +5%",
+        icon=("pulse", 540, 1060, 90), src=SRC71, label="The result",
+        vo="Then they were tested in the cold. Six percent more power. VO2max up five percent."),
+   dict(type="text", head=["Same rides in the cold?", "*No change."], gold=["No change."], label="The control group",
+        src=SRC71,
+        vo="A control group did the same rides in the cold. No change."),
+   dict(type="clip", file=CLIP, start=7.0, head=["Train hot.", "*Race cool."], gold=["Race cool."],
+        vo="Train hot. Race cool."),
+   dict(type="end", q="Indoor or outdoor this winter?", vo="Indoor or outdoor this winter?", caps=False),
+ ], caption="10 days of heat. +6% in the cold.\n"
+            "12 trained cyclists rode easy (~50% VO2max) in 40°C for 10 days. Tested at 13°C: time-trial power +6%, VO2max +5%. A control group doing the same rides in the cold: no change (Lorenzo et al., 2010).\n"
+            "Train hot. Race cool.\n"
+            "Indoor or outdoor this winter?\n"
+            "#sumisura #saunacycling #heattraining #cycling #brussels"))

@@ -120,3 +120,28 @@ REELS.append(
             "After your run, not instead of it.\n"
             "How many times a week do you run?\n"
             "#sumisura #heattraining #running #sauna #brussels"))
+
+# Reel 71: cyclists, 10 days of heat, +6% time-trial power in the cold (week analysis 2026-12-07 #2, trend brief 2026-12-07-cyclists-10-days-heat).
+# Cycling-in-heat study -> own Heatlab cycling footage fits.
+SRC71 = "Lorenzo et al., J Appl Physiol 2010"
+REELS.append(
+ dict(id="71_cyclists_10_days_heat", acc=HEAT, scenes=[
+   dict(type="clip", file=CLIP, start=2.0, head=["10 days of heat.", "*+6% in the cold."], gold=["+6% in the cold."],
+        vo="Ten days of riding in the heat. Six percent more power in the cold."),
+   dict(type="text", head=["12 cyclists. 10 days.", "*Easy riding at 40°C."], gold=["Easy riding at 40°C."], label="The study",
+        icon=("pulse", 540, 900, 120), src=SRC71,
+        vo="Twelve trained cyclists. Ten days of easy riding at forty degrees."),
+   dict(type="stat", top="Then tested at 13°C.", count=6, fmt="+{:.0f}%", sub="time-trial power", sub2="VO2max +5%",
+        icon=("pulse", 540, 1060, 90), src=SRC71, label="The result",
+        vo="Then they were tested in the cold. Six percent more power. VO2max up five percent."),
+   dict(type="text", head=["Same rides in the cold?", "*No change."], gold=["No change."], label="The control group",
+        src=SRC71,
+        vo="A control group did the same rides in the cold. No change."),
+   dict(type="clip", file=CLIP, start=7.0, head=["Train hot.", "*Race cool."], gold=["Race cool."],
+        vo="Train hot. Race cool."),
+   dict(type="end", q="Indoor or outdoor this winter?", vo="Indoor or outdoor this winter?", caps=False),
+ ], caption="10 days of heat. +6% in the cold.\n"
+            "12 trained cyclists rode easy (~50% VO2max) in 40°C for 10 days. Tested at 13°C: time-trial power +6%, VO2max +5%. A control group doing the same rides in the cold: no change (Lorenzo et al., 2010).\n"
+            "Train hot. Race cool.\n"
+            "Indoor or outdoor this winter?\n"
+            "#sumisura #saunacycling #heattraining #cycling #brussels"))
