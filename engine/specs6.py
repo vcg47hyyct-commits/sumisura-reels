@@ -145,3 +145,30 @@ REELS.append(
             "Train hot. Race cool.\n"
             "Indoor or outdoor this winter?\n"
             "#sumisura #saunacycling #heattraining #cycling #brussels"))
+
+# Reel 72: lifters, ice bath after strength training blunts gains (week analysis 2026-12-07 #3, trend brief 2026-12-07-lifters-ice-bath).
+# No own gym or ice-bath footage in the library yet -> animation only (cold styling).
+COLD = (60, 125, 190)
+SRC72 = "Roberts et al., J Physiol 2015"
+REELS.append(
+ dict(id="72_lifters_skip_ice_bath", acc=COLD, cold=True, scenes=[
+   dict(type="hook", head=["Lifters:", "skip the ice bath."], icon=("ice", 540, 880, 190), gasp=True,
+        vo="Lifters. Skip the ice bath."),
+   dict(type="text", head=["21 men. 12 weeks.", "*Half: ice bath after lifting."], gold=["Half: ice bath after lifting."], label="The study",
+        icon=("ice", 540, 900, 120), src=SRC72, frost=True,
+        vo="Twenty-one men lifted for twelve weeks. Half took a ten minute ice bath after every session."),
+   dict(type="stat", top="Without the ice bath:", count=17, fmt="+{:.0f}%", sub="type II muscle fibre size", sub2="with the ice bath: no significant gain",
+        icon=("muscle", 540, 1060, 90), src=SRC72, label="The result",
+        vo="Without the ice bath, their fast muscle fibres grew seventeen percent. With it: no significant gain."),
+   dict(type="text", head=["Same lifting.", "*Less strength. Less muscle."], gold=["Less strength. Less muscle."], label="12 weeks later",
+        icon=("muscle", 540, 900, 120, {"keep": .6}), src=SRC72, frost=True,
+        vo="Same lifting. Less strength. Less muscle."),
+   dict(type="text", head=["The cold isn't bad.", "*The timing is."], gold=["The timing is."], label="The rule",
+        icon=("ice", 540, 1060, 100),
+        vo="The cold isn't bad. The timing is."),
+   dict(type="end", q="Ice bath straight after the gym?", vo="Ice bath straight after the gym?", caps=False),
+ ], caption="Lifters: skip the ice bath.\n"
+            "21 active men lifted 2×/week for 12 weeks with 10 min of cold-water immersion or active recovery after each session. Strength and muscle mass rose more without the ice bath; type II fibre size +17% only in that group (Roberts et al., 2015).\n"
+            "The cold isn't bad. The timing is.\n"
+            "Ice bath straight after the gym?\n"
+            "#sumisura #icebath #strengthtraining #musclegrowth #brussels"))
