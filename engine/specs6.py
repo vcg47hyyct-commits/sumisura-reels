@@ -172,3 +172,29 @@ REELS.append(
             "The cold isn't bad. The timing is.\n"
             "Ice bath straight after the gym?\n"
             "#sumisura #icebath #strengthtraining #musclegrowth #brussels"))
+
+# Reel 73: sit-rise test, 50+ (week analysis 2026-12-07 #4, trend brief 2026-12-07-sit-rise-test).
+# No own footage of the test in the library yet -> animation only (no mismatched footage).
+STRUCT = (150, 126, 96)
+SRC73 = "Brito et al., Eur J Prev Cardiol 2014"
+REELS.append(
+ dict(id="73_sit_rise_test", acc=STRUCT, scenes=[
+   dict(type="hook", head=["Sit down. Stand up.", "No hands."], icon=("gauge", 540, 900, 150),
+        vo="Sit down on the floor. Stand up. No hands."),
+   dict(type="text", head=["10 points.", "*Minus 1 per hand or knee."], gold=["Minus 1 per hand or knee."], label="The test",
+        icon=("gauge", 540, 960, 110),
+        vo="You start with ten points. Every hand or knee you use costs you one."),
+   dict(type="stat", top="Every extra point:", count=21, fmt="{:.0f}%", sub="better survival", sub2="2,002 adults, aged 51 to 80",
+        icon=("pulse", 540, 1060, 90), src=SRC73, label="The data",
+        vo="Two thousand adults over fifty. Every extra point was linked to twenty-one percent better survival."),
+   dict(type="text", head=["It's a link.", "*Not a crystal ball."], gold=["Not a crystal ball."], label="Careful",
+        src=SRC73,
+        vo="It's a link. Not a crystal ball. But it shows strength, balance and mobility in one move."),
+   dict(type="text", head=["Soft floor.", "*Something stable nearby."], gold=["Something stable nearby."], label="Try it",
+        vo="Try it on a soft floor. With something stable nearby."),
+   dict(type="end", q="What did you score?", vo="What did you score?", caps=False),
+ ], caption="Sit down. Stand up. No hands.\n"
+            "2,002 adults aged 51–80 did the sit-rise test (score 0–10, minus 1 for each hand or knee used). Each extra point was linked to 21% better survival over ~6 years (Brito et al., 2014). An association, not a prediction.\n"
+            "Strength, balance and mobility in one move.\n"
+            "What did you score?\n"
+            "#sumisura #sitrisetest #mobility #healthyageing #brussels"))
