@@ -136,7 +136,44 @@ def ic_lungs(d, cx, cy, r, a, t, col, gasp=1.0):
         d.line((cx, cy - r * .35, cx + s * r * .35, cy - r * .1), fill=A(col, a), width=6)
         x0 = cx + s * r * .18; x1 = cx + s * r * .18 + s * r * .8 * br
         d.rounded_rectangle((min(x0, x1), cy - r * .55 * br, max(x0, x1), cy + r * .85 * br), radius=int(r * .38), outline=A(col, a), width=6)
-ICONS = dict(ice=ic_ice, pulse=ic_pulse, scale=ic_scale, grip=ic_grip, gauge=ic_gauge, muscle=ic_muscle, lungs=ic_lungs)
+def _limb(d, pts, w, c):
+    d.line(pts, fill=c, width=w, joint="curve")
+    for x, y in pts: d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=c)
+def _knee(hip, foot, l1, l2):  # two-bone joint, bends forward (right)
+    dx, dy = foot[0] - hip[0], foot[1] - hip[1]; D = min(math.hypot(dx, dy), l1 + l2 - 1e-3)
+    a_ = math.acos(max(-1, min(1, (l1 * l1 + D * D - l2 * l2) / (2 * l1 * D)))); b = math.atan2(dy, dx) - a_
+    return hip[0] + l1 * math.cos(b), hip[1] + l1 * math.sin(b)
+def ic_squat(d, cx, cy, r, a, t, col):
+    """Side view: figure doing heavy half-squats with a barbell (plate seen from the side)."""
+    p = .5 - .5 * math.cos(t * 3.2); w = max(8, int(r * .13)); c = A(col, a)
+    P = lambda x, y: (cx + x * r, cy + y * r)
+    hip = (-.26 * p, .12 + .30 * p); foot = (0, 1.); kn = _knee(hip, foot, .45, .45)
+    ln = .12 + .42 * p; sh = (hip[0] + .62 * math.sin(ln), hip[1] - .62 * math.cos(ln))
+    d.line((*P(-1.5, 1.08), *P(1.5, 1.08)), fill=A(col, .4 * a), width=4)
+    _limb(d, [P(*sh), P(*hip), P(*kn), P(*foot), P(.2, 1.)], w, c)
+    hx, hy = P(sh[0] + .1 + .06 * p, sh[1] - .27); hr = .15 * r
+    d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=c)
+    bx, by = P(sh[0] - .07, sh[1] - .02); R = .36 * r
+    d.ellipse((bx - R, by - R, bx + R, by + R), fill=A(INK, a), outline=A(GOLD, a), width=max(6, int(w * .7)))
+    d.ellipse((bx - R * .62, by - R * .62, bx + R * .62, by + R * .62), outline=A(GOLD, .5 * a), width=4)
+    d.ellipse((bx - R * .2, by - R * .2, bx + R * .2, by + R * .2), fill=A(GOLD, a))
+def ic_run(d, cx, cy, r, a, t, col):
+    """Side view: running figure, ground sliding underneath."""
+    w = max(8, int(r * .13)); P = lambda x, y: (cx + x * r, cy + y * r)
+    ph = t * 8.5; bob = .04 * math.cos(2 * ph); hip = (0, .12 + bob); sh = (.14, -.46 + bob)
+    for k in range(4):
+        x = 1.5 - ((t * 1.6 + k * .8) % 3.2); x0, x1 = max(-1.5, x), min(1.5, x + .45)
+        if x1 > x0: d.line((*P(x0, 1.1), *P(x1, 1.1)), fill=A(col, .45 * a), width=4)
+    for off, al in ((math.pi, .5), (0, 1.)):
+        q = ph + off; c = A(tuple(int(i + (v - i) * al) for i, v in zip(INK, col)), a)
+        th = .15 + .62 * math.sin(q); sk = th - (.2 + 1.15 * max(0, math.cos(q)))
+        kn = (hip[0] + .45 * math.sin(th), hip[1] + .45 * math.cos(th)); ft = (kn[0] + .45 * math.sin(sk), kn[1] + .45 * math.cos(sk))
+        _limb(d, [P(*hip), P(*kn), P(*ft), P(ft[0] + .15 * math.cos(sk), ft[1] - .15 * math.sin(sk))], w, c)
+        ua = -.65 * math.sin(q) - .1; el = (sh[0] + .3 * math.sin(ua), sh[1] + .3 * math.cos(ua)); fa = ua + 1.5
+        _limb(d, [P(*sh), P(*el), P(el[0] + .27 * math.sin(fa), el[1] + .27 * math.cos(fa))], int(w * .8), c)
+    _limb(d, [P(*sh), P(*hip)], w, A(col, a))
+    hx, hy = P(.24, -.74 + bob); hr = .15 * r; d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=A(col, a))
+ICONS = dict(ice=ic_ice, pulse=ic_pulse, scale=ic_scale, grip=ic_grip, gauge=ic_gauge, muscle=ic_muscle, lungs=ic_lungs, squat=ic_squat, run=ic_run)
 def icon(d, spec, t, acc, a):
     if not spec: return
     name, cx, cy, r = spec[:4]; kw = dict(spec[4]) if len(spec) > 4 else {}

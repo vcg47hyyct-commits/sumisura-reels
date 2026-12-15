@@ -198,3 +198,29 @@ REELS.append(
             "Strength, balance and mobility in one move.\n"
             "What did you score?\n"
             "#sumisura #sitrisetest #mobility #healthyageing #brussels"))
+
+# Reel 74: runners, heavy half-squats, +21% time to exhaustion (week analysis 2026-12-14 #1, trend brief 2026-12-14-runners-lift-heavy).
+# No own gym or running footage in the library yet -> animation only, with new squat/run figures.
+SRC74 = "Støren et al., Med Sci Sports Exerc 2008"
+REELS.append(
+ dict(id="74_runners_lift_heavy", acc=STRUCT, scenes=[
+   dict(type="hook", head=["Runners: lift heavy.", "Last 21% longer."], icon=("squat", 540, 900, 250),
+        vo="Runners. Lift heavy. Last twenty-one percent longer."),
+   dict(type="text", head=["17 trained runners.", "*Half added heavy squats."], gold=["Half added heavy squats."], label="The study",
+        icon=("run", 540, 880, 220), src=SRC74,
+        vo="Seventeen trained runners. About half added heavy squats."),
+   dict(type="text", head=["4 sets. 4 reps. Heavy.", "*3x a week. 8 weeks."], gold=["3x a week. 8 weeks."], label="The recipe",
+        icon=("squat", 540, 880, 230), src=SRC74,
+        vo="Four sets. Four reps. Heavy. Three times a week, for eight weeks."),
+   dict(type="stat", top="Same fast pace.", count=21, fmt="+{:.0f}%", sub="longer until exhaustion", sub2="5% less energy at a steady pace",
+        icon=("run", 540, 1070, 120), src=SRC74, label="The result",
+        vo="Same fast pace. They lasted twenty-one percent longer."),
+   dict(type="text", head=["Extra kilos? None.", "*Only running? No change."], gold=["Only running? No change."], label="The catch?",
+        icon=("run", 540, 880, 220), src=SRC74,
+        vo="Extra kilos? None. And the runners who only ran? No change."),
+   dict(type="end", q="Do you lift, or only run?", vo="Do you lift, or only run?", caps=False),
+ ], caption="Runners: lift heavy. Last 21% longer.\n"
+            "17 well-trained runners: 8 added half-squats (4×4, heavy, 3×/week) to their normal running for 8 weeks. Time to exhaustion at max aerobic speed +21%, running economy +5%, no change in body weight. The runners who only ran: no change (Støren et al., 2008).\n"
+            "Heavy, few reps. Technique first.\n"
+            "Do you lift, or only run?\n"
+            "#sumisura #running #strengthtraining #runners #brussels"))

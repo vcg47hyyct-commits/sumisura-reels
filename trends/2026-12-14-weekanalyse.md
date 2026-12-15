@@ -22,7 +22,7 @@ Waarom: 1 en 2 gebruiken de winnende formule: lopers, één groot getal (+32%) e
 ## Volgende 5 onderwerpen
 | # | Hook (scherm) | Doelgroep | Getal + bron | Beeld |
 |---|---|---|---|---|
-| 1 | Runners: lift heavy. Last 21% longer. | lopers | 8 wk half-squats 4×4 zwaar, 3×/wk: tijd tot uitputting +21%, loopeconomie +5%, geen extra kilo's (Støren et al., 2008) | gym-training + luca-gezicht (nieuw shot 1) |
+| 1 | Runners: lift heavy. Last 21% longer. → reel 74 | lopers | 8 wk half-squats 4×4 zwaar, 3×/wk: tijd tot uitputting +21%, loopeconomie +5%, geen extra kilo's (Støren et al., 2008) | gym-training + luca-gezicht (nieuw shot 1) |
 | 2 | 3 weeks off. 7% of your engine gone. | lopers/fietsers met kerstpauze | 21 dagen stoppen: VO2max −7%, na 56 dagen −16% (Coyle et al., 1984). Posten vóór ~20 dec | testing-vo2max + luca-gezicht |
 | 3 | Stand on one leg. 10 seconds. Go. | 50+ | 1.702 mensen 51–75 j: 1 op 5 lukt het niet; die groep had 84% hoger sterfterisico over ~7 j (associatie; Araújo et al., 2022) | testing-kracht / luca-gezicht (nieuw shot 2) |
 | 4 | Sit 8 hours a day? Move 1 hour. | kantoorwerkers | >1 miljoen mensen: >8 u zitten en weinig bewegen gaf 59% hoger sterfterisico; met 60–75 min matige beweging per dag geen verhoogd risico (associatie; Ekelund et al., 2016) | center-sfeer + gym-training (nieuw shot 3) |
