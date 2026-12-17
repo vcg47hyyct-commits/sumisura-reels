@@ -28,3 +28,6 @@ System fit: Oxygen. Seasonal: post before ~20 Dec. Group: runners and cyclists w
 - https://doi.org/10.1152/jappl.1984.57.6.1857
 - https://www.findyouredge.app/news/how-quickly-do-you-lose-fitness-over-christmas-uk-2026 (promotional)
 - https://www.bikeradar.com/advice/fitness-and-training/detraining-how-quickly-do-you-lose-fitness
+
+## Update 2026-12-17 (reel 75)
+- Source for "do less, don't stop": Spiering et al., 2021 (narrative review): in general populations endurance can be maintained for up to 15 weeks with as little as 2 sessions/week, if intensity is kept. Insufficient data for athletes. doi:10.1519/JSC.0000000000003964

@@ -173,7 +173,17 @@ def ic_run(d, cx, cy, r, a, t, col):
         _limb(d, [P(*sh), P(*el), P(el[0] + .27 * math.sin(fa), el[1] + .27 * math.cos(fa))], int(w * .8), c)
     _limb(d, [P(*sh), P(*hip)], w, A(col, a))
     hx, hy = P(.24, -.74 + bob); hr = .15 * r; d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=A(col, a))
-ICONS = dict(ice=ic_ice, pulse=ic_pulse, scale=ic_scale, grip=ic_grip, gauge=ic_gauge, muscle=ic_muscle, lungs=ic_lungs, squat=ic_squat, run=ic_run)
+def ic_battery(d, cx, cy, r, a, t, col, v0=1.0, v1=.93, delay=.5):
+    """Upright battery that drains from v0 to v1 (level is drawn to scale)."""
+    v = v0 + (v1 - v0) * ease((t - delay) / 1.0); w, h = r * .62, r; x0, y0, x1, y1 = cx - w, cy - h, cx + w, cy + h
+    d.rounded_rectangle((cx - w * .35, y0 - r * .17, cx + w * .35, y0 - r * .04), radius=8, fill=A(col, a))
+    d.rounded_rectangle((x0, y0, x1, y1), radius=int(r * .16), outline=A(col, a), width=8)
+    ix0, ix1, iy0, iy1 = x0 + 20, x1 - 20, y0 + 20, y1 - 20; H_ = iy1 - iy0; lv = iy1 - H_ * v
+    lost = iy1 - H_ * v0
+    if lv - lost > 4: d.rectangle((ix0, lost, ix1, lv - 3), fill=A((226, 84, 62), a * (.65 + .35 * math.sin(t * 9))))
+    d.rounded_rectangle((ix0, lv, ix1, iy1), radius=12, fill=A(col, .8 * a))
+    T(d, (cx, cy), f"{round(v * 100)}%", F(800, int(r * .36)), a, INK, "mm")
+ICONS = dict(battery=ic_battery, ice=ic_ice, pulse=ic_pulse, scale=ic_scale, grip=ic_grip, gauge=ic_gauge, muscle=ic_muscle, lungs=ic_lungs, squat=ic_squat, run=ic_run)
 def icon(d, spec, t, acc, a):
     if not spec: return
     name, cx, cy, r = spec[:4]; kw = dict(spec[4]) if len(spec) > 4 else {}
@@ -284,7 +294,7 @@ def draw_scene(sc, t, dur, acc, fi, cold):
         for i, (lab, v) in enumerate(sc["bars"]):
             y = 560 + i * 230; g = ease((t - .3 - i * .35) / .7)
             T(d, (150, y - 66), lab, F(500, 40), fade(t, .2 + i * .35), PAPER, "la")
-            d.rounded_rectangle((150, y, 930, y + 70), radius=35, fill=A(PAPER, .08))
+            d.rounded_rectangle((150, y, 930, y + 70), radius=35, fill=tuple(int(i + (v - i) * .16) for i, v in zip(INK, PAPER)) + (255,))
             wv = 780 * v / mx * g
             if wv > 70: d.rounded_rectangle((150, y, 150 + wv, y + 70), radius=35, fill=A(GOLD if i == len(sc["bars"]) - 1 else light(acc, .3), 1))
             T(d, (930, y - 66), sc["vals"][i], F(700, 44), g, GOLD if i == len(sc["bars"]) - 1 else PAPER, "ra")

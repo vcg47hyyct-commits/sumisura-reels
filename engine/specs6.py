@@ -224,3 +224,31 @@ REELS.append(
             "Heavy, few reps. Technique first.\n"
             "Do you lift, or only run?\n"
             "#sumisura #running #strengthtraining #runners #brussels"))
+
+# Reel 75: Christmas break, 3 weeks off = -7% VO2max (week analysis 2026-12-14 #2, trend brief 2026-12-14-christmas-detraining).
+# No matching own footage (only Heatlab sauna-cycling POV, study is not about heat) -> animation only, with draining battery.
+OXY = (64, 120, 150)
+SRC75 = "Coyle et al., J Appl Physiol 1984"
+SRC75B = "Spiering et al., J Strength Cond Res 2021"
+REELS.append(
+ dict(id="75_christmas_3_weeks_off", acc=OXY, scenes=[
+   dict(type="hook", head=["3 weeks off.", "7% of your engine gone."], icon=("battery", 540, 930, 220),
+        vo="Three weeks off at Christmas? Seven percent of your engine. Gone."),
+   dict(type="text", head=["7 trained people.", "*They just stopped."], gold=["They just stopped."], label="The study",
+        icon=("run", 540, 880, 220), src=SRC75,
+        vo="Seven trained people. They just stopped training."),
+   dict(type="compare", top="Your engine (VO2max)", bars=[("Trained", 100), ("3 weeks off", 93), ("8 weeks off", 84)],
+        vals=["100%", "\u22127%", "\u221216%"], src=SRC75,
+        vo="Three weeks later: minus seven percent. Eight weeks later: minus sixteen."),
+   dict(type="stat", top="The good news?", count=2, fmt="{:.0f}\u00d7", sub="a week can hold your endurance", sub2="for up to 15 weeks",
+        icon=("run", 540, 1070, 120), src=SRC75B, label="The fix",
+        vo="The good news? Two sessions a week can hold it. For up to fifteen weeks."),
+   dict(type="text", head=["Fewer sessions? Fine.", "*Easier sessions? No."], gold=["Easier sessions? No."], label="The rule",
+        icon=("pulse", 540, 900, 130), src=SRC75B,
+        vo="Fewer sessions? Fine. Easier sessions? No."),
+   dict(type="end", q="How many sessions over Christmas?", vo="How many sessions over Christmas?", caps=False),
+ ], caption="3 weeks off. 7% of your engine gone.\n"
+            "7 endurance-trained people stopped training: VO2max \u22127% after 21 days, \u221216% after 56 days (Coyle et al., 1984). In general populations, 2 sessions a week can maintain endurance for up to 15 weeks, if the intensity stays the same (Spiering et al., 2021).\n"
+            "Do less over the holidays. Just don't go easier.\n"
+            "How many sessions over Christmas?\n"
+            "#sumisura #running #cycling #endurance #brussels"))
