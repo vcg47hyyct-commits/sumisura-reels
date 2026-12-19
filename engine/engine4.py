@@ -183,7 +183,34 @@ def ic_battery(d, cx, cy, r, a, t, col, v0=1.0, v1=.93, delay=.5):
     if lv - lost > 4: d.rectangle((ix0, lost, ix1, lv - 3), fill=A((226, 84, 62), a * (.65 + .35 * math.sin(t * 9))))
     d.rounded_rectangle((ix0, lv, ix1, iy1), radius=12, fill=A(col, .8 * a))
     T(d, (cx, cy), f"{round(v * 100)}%", F(800, int(r * .36)), a, INK, "mm")
-ICONS = dict(battery=ic_battery, ice=ic_ice, pulse=ic_pulse, scale=ic_scale, grip=ic_grip, gauge=ic_gauge, muscle=ic_muscle, lungs=ic_lungs, squat=ic_squat, run=ic_run)
+def ic_oneleg(d, cx, cy, r, a, t, col, wob=1.0, drop=None):
+    """Front view: figure balancing on one leg, arms out, swaying. drop = time at which the raised foot comes down."""
+    w = max(8, int(r * .13)); c = A(col, a)
+    f = ease((t - drop) / .25) if drop is not None else 0.
+    sw = wob * (.05 * math.sin(t * 3.1) + .03 * math.sin(t * 7.3)) * (1 - f)
+    if drop is not None and t < drop: sw += .16 * ease(t / drop) * math.sin(t * 9)
+    foot = (0., 1.)
+    def P(x, y):  # sway the whole body around the standing foot
+        dx, dy = x - foot[0], y - foot[1]
+        return cx + r * (foot[0] + dx * math.cos(sw) - dy * math.sin(sw)), cy + r * (foot[1] + dx * math.sin(sw) + dy * math.cos(sw))
+    d.line((cx - 1.1 * r, cy + 1.09 * r, cx + 1.1 * r, cy + 1.09 * r), fill=A(col, .4 * a), width=4)
+    hip = (.05, .16); sh = (.05, -.44)
+    L = lambda p, q: (p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f)
+    kn = L((.42, .42), (.2, .58)); ft = L((.12, .66), (.36, 1.))
+    _limb(d, [P(*sh), P(*hip), P(.02, .58), P(*foot)], w, c)
+    _limb(d, [P(*hip), P(*kn), P(*ft)], w, A((226, 84, 62) if f > 0 else GOLD, a))
+    for s in (-1, 1):
+        up = .10 * math.sin(t * 4.3 + s) * wob - s * sw * 1.2
+        _limb(d, [P(*sh), P(.05 + s * .36, -.40 + up * .6), P(.05 + s * .72, -.46 + up)], int(w * .8), c)
+    hx, hy = P(.05, -.72); hr = .16 * r; d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=c)
+def timer_bar(d, tt, n=10):
+    """Live n-second countdown so the viewer can do the test along with the reel (tt = seconds since start)."""
+    if tt < 0 or tt > n + .9: return
+    a = 1.; v = min(1., tt / n); x0, x1, y = 150, 820, 1392
+    d.rounded_rectangle((x0, y, x1, y + 26), radius=13, fill=(66, 62, 57, 255))
+    if v > .04: d.rounded_rectangle((x0, y, x0 + (x1 - x0) * v, y + 26), radius=13, fill=A(GOLD, a))
+    left = max(0, math.ceil(n - tt)); T(d, (930, y + 13), str(left), F(800, 64), a, GOLD, "rm")
+ICONS = dict(oneleg=ic_oneleg, battery=ic_battery, ice=ic_ice, pulse=ic_pulse, scale=ic_scale, grip=ic_grip, gauge=ic_gauge, muscle=ic_muscle, lungs=ic_lungs, squat=ic_squat, run=ic_run)
 def icon(d, spec, t, acc, a):
     if not spec: return
     name, cx, cy, r = spec[:4]; kw = dict(spec[4]) if len(spec) > 4 else {}
@@ -305,7 +332,7 @@ def draw_scene(sc, t, dur, acc, fi, cold):
             r_, c_ = divmod(i, cols); x = 540 + (c_ - (cols - 1) / 2) * 170; y = 560 + r_ * 170
             g = ease((t - .25 - i * .22) / .25)
             d.ellipse((x - 55, y - 55, x + 55, y + 55), outline=A(PAPER, .35), width=4)
-            if g > 0: rr = 55 * g; d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=A(light(acc, .3), 1))
+            if g > 0: rr = 55 * g; d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=A(GOLD if sc.get("hi", 0) > i else light(acc, .3), 1))
         T(d, (540, 560 + ((n - 1) // cols) * 170 + 140), sc["sub"], fit(F(400, 50), sc["sub"]), fade(t, .3 + n * .22, .3))
         icon(d, sc.get("icon"), t, acc, fade(t, .2, .4))
     elif typ == "breath":
@@ -330,6 +357,7 @@ def draw_scene(sc, t, dur, acc, fi, cold):
         lg.putalpha(lg.getchannel("A").point(lambda v: int(v * a)))
         im.alpha_composite(lg, (465, 960))
     source(d, t, sc.get("src"))
+    if sc.get("_timer") is not None: timer_bar(d, t + sc["_timer"])
     if sc.get("_words") is not None: captions(d, sc["_words"], t, acc)
     if cold and typ in ("hook",) or sc.get("frost"): frost(im, .8 if typ == "hook" else .45)
     return im
@@ -401,6 +429,9 @@ def build(spec, still=False):
         sc["_words"] = word_times(sc["vo"], d_, 0.0) if sc.get("caps", True) else None
         timeline.append((t, dur, sc, aud)); t += dur
     total = t
+    if spec.get("timer") is not None:  # 10-second countdown starting at the given scene
+        ts = timeline[spec["timer"]][0]
+        for t0, _, sc, _ in timeline: sc["_timer"] = t0 - ts
     audio = np.zeros(int(SR * (total + .5)))
     audio += np.resize(drone(total + .5, 55 if cold else 65), len(audio))
     if cold: mix(audio, heartbeat(total, 96, .16), 0)
@@ -413,6 +444,8 @@ def build(spec, still=False):
         if sc["type"] == "dots":
             for k in range(sc["n"]): mix(audio, TICK * 1.4, t0 + .25 + k * .22)
         if sc.get("gasp"): mix(audio, GASP, t0 + .1); mix(audio, GASP * .8, t0 + .7)
+    if spec.get("timer") is not None:
+        for k in range(11): mix(audio, TICK * 1.6 if k < 10 else tone(880, 880, .7, .22, 6), ts + k)
     audio = np.tanh(audio * 1.3) * .89
     wav = f"{OUT}/{spec['id']}.wav"; sf.write(wav, audio.astype(np.float32), SR)
     if still:

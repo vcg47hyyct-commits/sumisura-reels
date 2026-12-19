@@ -252,3 +252,32 @@ REELS.append(
             "Do less over the holidays. Just don't go easier.\n"
             "How many sessions over Christmas?\n"
             "#sumisura #running #cycling #endurance #brussels"))
+
+# Reel 76: 50+, 10-second one-leg test (week analysis 2026-12-14 #3, trend brief 2026-12-14-one-leg-test).
+# No one-leg footage in the library yet -> animation, with a live 10-second timer so the viewer does the test along.
+SRC76 = "Araujo et al., Br J Sports Med 2022"
+REELS.append(
+ dict(id="76_one_leg_10_seconds", acc=STRUCT, timer=1, scenes=[
+   dict(type="hook", head=["Stand on one leg.", "10 seconds. Go."], icon=("oneleg", 540, 900, 270),
+        vo="Stand on one leg. Wall within reach. Ten seconds. Go."),
+   dict(type="text", head=["1,702 people did this.", "*All aged 51 to 75."], gold=["All aged 51 to 75."], label="Keep standing",
+        icon=("oneleg", 540, 880, 240), src=SRC76,
+        vo="Seventeen hundred people did this test. All over fifty."),
+   dict(type="dots", top="1 in 5 couldn't do it.", n=5, hi=1, sub="10 seconds was too long", icon=("oneleg", 540, 1010, 150, {"drop": 1.1}), src=SRC76,
+        label="Still standing?",
+        hold=.45, vo="One in five couldn't hold it."),
+   dict(type="stat", top="Couldn't hold it?", count=84, fmt="+{:.0f}%", sub="higher risk of death", sub2="over ~7 years, adjusted for age and health",
+        icon=("pulse", 540, 1060, 90), src=SRC76, label="The data",
+        vo="Their risk of dying in the next seven years was eighty-four percent higher."),
+   dict(type="text", head=["It's a link.", "*Not a verdict."], gold=["Not a verdict."], label="Careful",
+        icon=("oneleg", 540, 880, 240), src=SRC76,
+        vo="It's a link, not a verdict. Balance is trainable."),
+   dict(type="text", head=["Brush your teeth.", "*On one leg."], gold=["On one leg."], label="Start tonight",
+        icon=("oneleg", 540, 880, 240),
+        vo="Brush your teeth on one leg. Hand near the sink."),
+   dict(type="end", q="Did you make 10 seconds?", vo="Did you make ten seconds?", caps=False),
+ ], caption="Stand on one leg. 10 seconds. Go.\n"
+            "1,702 adults aged 51\u201375 took this test. 1 in 5 couldn't do it, and that group had an 84% higher risk of death over ~7 years, adjusted for age, sex, BMI and illness (Araujo et al., 2022). An association, not a prediction.\n"
+            "Balance is trainable. Start at the sink, hand close to the edge.\n"
+            "Did you make 10 seconds?\n"
+            "#sumisura #balancetest #healthyageing #over50 #brussels"))

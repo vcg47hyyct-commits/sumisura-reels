@@ -27,3 +27,8 @@ System fit: Structure + Nervous System. Format: "test it on yourself" (like "How
 - https://doi.org/10.1136/bjsports-2021-105360
 - https://lifestylemedicine.stanford.edu/what-a-10-second-balance-test-can-and-cant-tell-us-about-longevity/
 - https://www.health.harvard.edu/healthbeat/can-a-10-second-balance-test-predict-longevity
+
+## Update 2026-12-19 → reel 76
+- Web check: still evergreen, no newer study surfaced. Numbers verified on PubMed (n=1,702, 20.4% failed, HR 1.84, 95% CI 1.23-2.78).
+- "Balance is trainable": meta-analysis of 23 RCTs in healthy adults 65+ (Lesinski et al., 2015, doi:10.1007/s40279-015-0375-y).
+- Format: live 10-second timer, viewer does the test during the reel. Reel 73 (sit-rise) after 6 days: 140 reach, 0 shares.
